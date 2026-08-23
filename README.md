@@ -1,58 +1,132 @@
 # Portfolio
 
-Personal portfolio of Abdul Raafay Khan, AI/ML Engineer and Data Scientist
-based in Mumbai, India.
+A fast, minimal developer portfolio with a clean timeline design, light
+and dark themes, and content driven entirely by a single JSON file.
 
-## Pages
+![Preview](public/opengraph-image.png)
 
-- **About**: availability status, current focus and quick links
-- **Education**: degrees and diploma on a timeline
-- **Projects**: selected work with tech tags and source links
-- **Career**: work experience on a timeline
-- **Contact**: contact form with validation
+![Next.js](https://img.shields.io/badge/Next.js-14-black?logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?logo=tailwindcss&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-## Stack
+## Features
 
-- [Next.js](https://nextjs.org) 14 (App Router) with TypeScript
-- [Tailwind CSS](https://tailwindcss.com) with shadcn/ui components
-- Geist Sans and Geist Mono
-- react-hook-form with Zod for form validation
-- next-themes for light, dark and system modes
-- next-view-transitions for page transitions
-- next-intl for message based content
+- Five pages: About, Education, Projects, Career and Contact
+- Timeline layout for education and career entries
+- Project cards with tech tag icons, hover previews and repo links
+- Light, dark and system themes with a settings menu
+- Smooth page transitions and hover micro interactions
+- Contact form with live validation, spam protection and toast feedback
+- Fully responsive, from small phones to wide desktops
 
-## Getting started
+## Tech Stack
+
+| Layer    | Technology                          |
+| -------- | ----------------------------------- |
+| Framework| Next.js 14 (App Router) + TypeScript |
+| Styling  | Tailwind CSS + shadcn/ui            |
+| Fonts    | Geist Sans + Geist Mono             |
+| Forms    | react-hook-form + Zod               |
+| Theming  | next-themes                         |
+| Motion   | next-view-transitions               |
+| Content  | next-intl message files             |
+| Email    | Resend (optional)                   |
+
+## Quick Start
 
 ```bash
 npm install
 npm run dev
 ```
 
-The site runs at http://localhost:3000.
+Open http://localhost:3000 to see it running.
 
-## Editing content
+Production build:
 
-Almost all page content lives in `src/messages/en.json` (hero text,
-education, career, projects, contact strings). Profile name, initials and
-social links live in `src/data/index.ts`.
+```bash
+npm run build
+npm start
+```
 
-## Contact form email
+## Make It Yours
 
-The form posts to `/api/send`, which validates the payload and accepts it
-without delivering email until a `RESEND_API_KEY` is configured. To
-enable delivery, create a free [Resend](https://resend.com) account, set
-`RESEND_API_KEY` in `.env` (and on Vercel), and verify a sender domain.
+The site is built to be reused. Everything personal lives in two places.
 
-## Project structure
+**1. Page content** in `src/messages/en.json`:
 
-- `src/app/` — routes, layouts and the API route
-- `src/components/` — feature components and UI primitives
-- `src/messages/` — page content
-- `src/data/` — profile and social links
-- `src/constants/` — navigation items
-- `context/` — project documentation and build plan
-- `scraper/` — reserved for a future data-fetching module (dormant)
+```json
+{
+  "hero": {
+    "available": "Available for work",
+    "about": {
+      "title": "Your tagline here. Based in Your City, Country",
+      "description": "Your bio paragraph here."
+    }
+  }
+}
+```
+
+The same file holds education entries, career entries, projects (with
+tech tags, repo links and preview images) and every label on the contact
+form. No component changes needed.
+
+**2. Profile and links** in `src/data/index.ts`:
+
+- `AVATAR`: displayed name and monogram initials
+- `LINKS`: the icon buttons on the About page
+- `iconMap`: tag icons for project badges
+
+**3. Branding**:
+
+- Replace `public/assets/avatar.svg` with a photo or monogram
+- Replace the favicon set and `opengraph-image.png` in `public/`
+- Update the page title in `src/app/[locale]/layout.tsx`
+
+**4. Navigation**: pages follow the same pattern. Copy
+`src/app/[locale]/career/page.tsx` and its component to add a new
+section, then register it in `src/constants/index.ts`.
+
+## Contact Form Email
+
+The form validates input and accepts messages out of the box. To deliver
+them by email:
+
+1. Create a free [Resend](https://resend.com) account
+2. Add `RESEND_API_KEY` to `.env` (see `.env.example`)
+3. Update the sender and recipient in `src/app/api/send/route.ts`
+
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── [locale]/        # pages: about, education, projects, career, contact
+│   ├── api/send/        # contact form endpoint
+│   └── styles/          # global styles and theme tokens
+├── components/          # feature components and UI primitives
+│   └── ui/              # shadcn/ui base components
+├── constants/           # navigation items
+├── data/                # profile, links and tag icons
+├── hook/                # pagination hook
+├── lib/                 # utilities and form validation
+├── messages/            # all page content (en.json)
+└── i18n.ts              # locale configuration
+public/
+├── assets/              # avatar and 404 animation
+└── projects/            # project preview images
+```
+
+## Deployment
+
+The easiest path is Vercel:
+
+1. Push the repo to GitHub
+2. Import it at [vercel.com/new](https://vercel.com/new)
+3. Add `RESEND_API_KEY` as an environment variable if email is needed
+
+Any Node.js host running `npm run build && npm start` works too.
 
 ## License
 
-See [LICENSE](./LICENSE). Personal content belongs to Abdul Raafay Khan.
+Released under the [MIT License](./LICENSE).
