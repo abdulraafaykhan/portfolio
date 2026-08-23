@@ -20,3 +20,10 @@ build/
 *.log
 npm-debug.log*
 .zcode/
+
+# Next.js
+.next/
+out/
+*.tsbuildinfo
+.vercel
+
