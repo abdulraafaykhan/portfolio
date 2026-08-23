@@ -1,16 +1,35 @@
-export const SITE = {
-  name: 'Abdul Raafay Khan',
-  title: 'Portfolio',
-  description:
-    'Portfolio of Abdul Raafay Khan, AI/ML Engineer and Data Scientist based in Mumbai, India. Agentic pipelines, intelligent automation, and the full-stack work that ships them.',
-  url: 'https://github.com/abdulraafaykhan/portfolio',
-  email: 'khanraafay50@gmail.com',
-} as const;
+import { AVATAR, LINKS } from '@/data'
+import type { AvatarProps, LinksProps, TranslateProps } from '@/types'
 
-export const NAV_ITEMS = [
-  { title: 'About', path: '/' },
-  { title: 'Education', path: '/education' },
-  { title: 'Projects', path: '/projects' },
-  { title: 'Career', path: '/career' },
-  { title: 'Contact', path: '/contact' },
-] as const;
+export const data = {
+  avatar: AVATAR as AvatarProps,
+  links: LINKS as LinksProps[]
+}
+
+export const getNavItems = (t: TranslateProps) => [
+  {
+    title: t('header.about.title'),
+    label: t('header.about.label'),
+    url: '/'
+  },
+  {
+    title: t('header.education.title'),
+    label: t('header.education.label'),
+    url: '/education'
+  },
+  {
+    title: t('header.projects.title'),
+    label: t('header.projects.label'),
+    url: '/projects'
+  },
+  {
+    title: t('header.career.title'),
+    label: t('header.career.label'),
+    url: '/career'
+  },
+  {
+    title: t('header.contact.title'),
+    label: t('header.contact.label'),
+    url: '/contact'
+  }
+]

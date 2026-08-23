@@ -1,60 +1,63 @@
-import { ArrowUpRight } from 'lucide-react';
+import { Button } from '../ui/button'
+import { Badge } from '../ui/badge'
+import { ArrowRightIcon } from 'lucide-react'
+import { type CareerProps } from '@/types'
+import { useTranslations } from 'next-intl'
 
-import type { Company } from '@/types';
-
-export function CareerItem({ company }: { company: Company }) {
+export function CareerItem({
+  link,
+  company,
+  jobs,
+  badges,
+  viewMoreLabel
+}: CareerProps & { viewMoreLabel?: string }) {
+  const t = useTranslations()
   return (
-    <article className="flex flex-col gap-4 border-b py-8 first:pt-0 last:border-b-0">
-      <header className="flex flex-wrap items-center gap-3">
-        <a
-          href={company.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-xl font-semibold tracking-tight underline-offset-4 hover:underline"
-        >
-          {company.company}
-        </a>
-        {company.badges.map((badge) => (
-          <span
-            key={badge}
-            className="rounded-full border px-2.5 py-0.5 text-xs font-medium text-muted-foreground"
-          >
-            {badge}
-          </span>
-        ))}
-      </header>
+    <>
+      <div className='absolute size-3 dark:bg-neutral-600 bg-neutral-400 rounded-full mt-[8.5px] -start-[6.5px] border border-white dark:border-black' />
+      <div className='flex gap-x-2 mb-4 items-center'>
+        <h3 className='text-xl font-bold text-neutral-900 dark:text-neutral-100'>
+          {company}
+        </h3>
+        <Badge variant='secondary' className='shadow rounded-md'>
+          {badges}
+        </Badge>
+      </div>
 
-      {company.jobs.map((job) => (
-        <div key={`${job.title}-${job.start}`} className="flex flex-col gap-2">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 className="font-medium">{job.title}</h3>
-            <p className="font-mono text-xs text-muted-foreground">
-              {job.start} &mdash; {job.end}
-            </p>
-          </div>
-          <ul className="flex flex-col gap-1.5">
-            {job.description.map((bullet) => (
-              <li
-                key={bullet}
-                className="flex gap-2 text-sm leading-6 text-muted-foreground"
-              >
-                <span aria-hidden="true">&#8227;</span>
-                {bullet}
-              </li>
+      {jobs.map((job, index) => (
+        <div key={index} className='mb-4'>
+          <h4 className='text-lg font-medium dark:text-neutral-100 text-neutral-900'>
+            {job.title}
+          </h4>
+          <time className='text-sm font-mono leading-none text-neutral-800 dark:text-neutral-200'>
+            {job.start} — {job.end}
+          </time>
+          <ul className='mt-1 dark:text-neutral-400 text-neutral-600 text-pretty font-mono'>
+            {job.description.map((item, index) => (
+              <li key={index}>- {item}</li>
             ))}
           </ul>
         </div>
       ))}
 
-      <a
-        href={company.link}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex w-fit items-center gap-1 text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-      >
-        View more
-        <ArrowUpRight className="h-4 w-4" />
-      </a>
-    </article>
-  );
+      {link && (
+        <Button
+          variant='default'
+          size={null}
+          className='shadow mt-4 p-2'
+          asChild
+        >
+          <a
+            href={link}
+            target='_blank'
+            rel='noopener noreferrer'
+            className='flex items-center'
+          >
+            <p className='font-medium'>{viewMoreLabel ?? t('career.viewMore')}</p>
+            <ArrowRightIcon className='ms-2 size-4' />
+          </a>
+        </Button>
+      )}
+    </>
+  )
 }

@@ -1,0 +1,285 @@
+{
+  "header": {
+    "about": {
+      "title": "About",
+      "label": "about"
+    },
+    "education": {
+      "title": "Education",
+      "label": "education"
+    },
+    "projects": {
+      "title": "Projects",
+      "label": "projects"
+    },
+    "career": {
+      "title": "Career",
+      "label": "career"
+    },
+    "contact": {
+      "title": "Contact",
+      "label": "contact"
+    },
+    "settings": "Settings"
+  },
+  "hero": {
+    "available": "Available for work",
+    "about": {
+      "title": "AI/ML Engineer, Data Scientist, Agentic Systems and automation enthusiast. Always driven by curiosity. Based in Mumbai, India 🇮🇳",
+      "description": "Passionate about making AI systems that are genuinely useful, not just technically impressive. Focused on agentic pipelines, intelligent automation, and the full-stack work needed to get them in front of real users. My main goal is to close the gap between AI research and working software."
+    }
+  },
+  "education": {
+    "title": "Education & Studies",
+    "viewMore": "View more",
+    "institutions": [
+      {
+        "company": "University of Mumbai",
+        "link": "https://www.mu.ac.in/",
+        "badges": ["Masters"],
+        "jobs": [
+          {
+            "title": "M.Sc. Data Science",
+            "start": "Sep, 2023",
+            "end": "May, 2025",
+            "description": [
+              "Specialized in machine learning, statistical modeling and natural language processing, with applied work spanning computer vision and transformer-based models.",
+              "Developed production-minded habits around reproducible Python workflows, honest evaluation and rigorous model comparison."
+            ]
+          }
+        ]
+      },
+      {
+        "company": "Rizvi College of Science, Arts & Commerce",
+        "badges": ["Bachelors"],
+        "jobs": [
+          {
+            "title": "B.Sc. Information Technology",
+            "start": "Aug, 2020",
+            "end": "May, 2023",
+            "description": [
+              "Undergraduate foundation across programming, databases, networking and systems design.",
+              "Pivoted toward data science in the final year and began a parallel analytics diploma to build applied machine learning skills."
+            ]
+          }
+        ]
+      },
+      {
+        "company": "Boston Institute of Analytics",
+        "badges": ["Diploma"],
+        "jobs": [
+          {
+            "title": "Diploma in Data Science & Business Analytics",
+            "start": "Mar, 2023",
+            "end": "Nov, 2025",
+            "description": [
+              "Practitioner program covering supervised learning, exploratory data analysis and business-focused analytics.",
+              "Applied statistical modeling and dashboarding with Tableau and Power BI to real business case studies."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "career": {
+    "title": "Career & Works",
+    "viewMore": "View more",
+    "companies": [
+      {
+        "company": "Spinnaker Analytics",
+        "link": "https://spinnakeranalytics.com/",
+        "badges": ["Remote"],
+        "jobs": [
+          {
+            "title": "Data Science Intern",
+            "start": "Jul, 2023",
+            "end": "Oct, 2023",
+            "description": [
+              "Built a machine learning model from scratch to forecast salary trends, owning the pipeline end to end from raw data collection to final predictions.",
+              "Improved model performance by 20% through systematic feature engineering and hyperparameter tuning in Python.",
+              "Authored a white paper on banking sector trends, combining market research with data-driven analysis of customer acquisition strategies.",
+              "Cleaned and analyzed complex datasets with Pandas and scikit-learn, surfacing actionable patterns during exploratory data analysis."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "projects": {
+    "title": "Projects & Crafts",
+    "not-found": "No projects found",
+    "preview": "Preview",
+    "github": "GitHub",
+    "items": [
+      {
+        "title": "Brand Guardian, Automated Compliance AI Agent",
+        "tags": [
+          { "name": "Python", "icon": "PythonIcon" },
+          { "name": "LangGraph", "icon": "LangGraphIcon" },
+          { "name": "Azure OpenAI", "icon": "AzureOpenAIIcon" },
+          { "name": "Azure AI Search", "icon": "AzureAISearchIcon" },
+          { "name": "Azure Video Indexer", "icon": "AzureVideoIndexerIcon" },
+          { "name": "FastAPI", "icon": "FastAPIIcon" },
+          { "name": "uv", "icon": "UvIcon" }
+        ],
+        "description": "Multi-modal AI agent that audits video advertisements against brand guidelines. It indexes video content, retrieves the relevant rules through vector search, and produces a violation report with GPT-4o.",
+        "link": {
+          "github": "https://github.com/abdulraafaykhan/Compliance_QA_Pipeline"
+        },
+        "image": "/projects/brand-guardian.svg"
+      },
+      {
+        "title": "Real-Time License Plate Recognition",
+        "tags": [
+          { "name": "Python", "icon": "PythonIcon" },
+          { "name": "YOLOv8", "icon": "YoloV8Icon" },
+          { "name": "EasyOCR", "icon": "EasyOCRIcon" },
+          { "name": "OpenCV", "icon": "OpenCVIcon" },
+          { "name": "PyTorch", "icon": "PyTorchIcon" },
+          { "name": "NumPy", "icon": "NumPyIcon" }
+        ],
+        "description": "Real-time automatic license plate recognition over live video feeds. YOLOv8 detects plates frame by frame and EasyOCR reads the characters, with OpenCV handling the video pipeline.",
+        "link": {
+          "github": "https://github.com/abdulraafaykhan/Smart-License-Plate-Detector"
+        },
+        "image": "/projects/license-plate.svg"
+      },
+      {
+        "title": "RoBERTa vs VADER, Comparative Sentiment Modeling",
+        "tags": [
+          { "name": "Python", "icon": "PythonIcon" },
+          { "name": "Hugging Face", "icon": "HuggingFaceIcon" },
+          { "name": "NLTK", "icon": "NLTKIcon" },
+          { "name": "Pandas", "icon": "PandasIcon" },
+          { "name": "Scikit-learn", "icon": "ScikitLearnIcon" }
+        ],
+        "description": "Benchmarks a fine-tuned RoBERTa transformer against the VADER lexicon model on Amazon product reviews, measuring where rule-based sentiment breaks down and where transformers earn their cost.",
+        "link": {
+          "github": "https://github.com/abdulraafaykhan/RoBERTa-VADER-Sentiment"
+        },
+        "image": "/projects/sentiment-models.svg"
+      },
+      {
+        "title": "HR Assistant RAG",
+        "tags": [
+          { "name": "Python", "icon": "PythonIcon" },
+          { "name": "RAG", "icon": "RAGIcon" },
+          { "name": "Jupyter", "icon": "JupyterIcon" }
+        ],
+        "description": "Retrieval-augmented assistant that answers questions from a corpus of HR documents, keeping every response grounded in the source policy text.",
+        "link": {
+          "github": "https://github.com/abdulraafaykhan/hr-assistant-rag"
+        },
+        "image": "/projects/hr-assistant.svg"
+      },
+      {
+        "title": "PGAGI AI Screening System",
+        "tags": [
+          { "name": "Python", "icon": "PythonIcon" },
+          { "name": "AI", "icon": "AIIcon" }
+        ],
+        "description": "Candidate screening system built as a monorepo with separate backend and frontend applications, automating the first pass of applicant evaluation.",
+        "link": {
+          "github": "https://github.com/abdulraafaykhan/candidate-screener"
+        },
+        "image": "/projects/screening-system.svg"
+      },
+      {
+        "title": "Diabetic Patient Readmission Prediction",
+        "tags": [
+          { "name": "Python", "icon": "PythonIcon" },
+          { "name": "Scikit-learn", "icon": "ScikitLearnIcon" },
+          { "name": "Pandas", "icon": "PandasIcon" },
+          { "name": "Jupyter", "icon": "JupyterIcon" }
+        ],
+        "description": "End-to-end classification study that predicts hospital readmission risk for diabetic patients, from data cleaning through model comparison and evaluation.",
+        "link": {
+          "github": "https://github.com/abdulraafaykhan/Diabetic-Patients-Readmission-Prediction"
+        },
+        "image": "/projects/readmission.svg"
+      },
+      {
+        "title": "Salary Trend Prediction",
+        "tags": [
+          { "name": "Python", "icon": "PythonIcon" },
+          { "name": "Scikit-learn", "icon": "ScikitLearnIcon" },
+          { "name": "Pandas", "icon": "PandasIcon" },
+          { "name": "Jupyter", "icon": "JupyterIcon" }
+        ],
+        "description": "Regression model that forecasts salary trends from market data, with the pipeline owned end to end: collection, cleaning, feature engineering and prediction.",
+        "link": {
+          "github": "https://github.com/abdulraafaykhan/Salary-Prediction"
+        },
+        "image": "/projects/salary-trend.svg"
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact me",
+    "description": "Feel free to reach out to me for any questions, inquiries or collaborations. I am open to new opportunities and will get back to you as soon as possible.",
+    "form": {
+      "message-watch": "Message must not contain URLs",
+      "on-submit": {
+        "title": "Spam detected",
+        "description": "Please, fill out the form correctly and without spam. Thanks!"
+      },
+      "ok": {
+        "title": "Email sent",
+        "description": "I will get back to you as soon as possible!"
+      },
+      "error": {
+        "title": "Error",
+        "description": "There was an error while submitting the email. Please try again later."
+      },
+      "card-description": "Please, fill out the form below and I'll get back to you as soon as possible.",
+      "first-name": "First name",
+      "first-name-placeholder": "Your first name",
+      "last-name": "Last name",
+      "last-name-placeholder": "Your last name",
+      "email-placeholder": "Your email address",
+      "message": "Message",
+      "message-placeholder": "Enter your message here...",
+      "submit": "Submit",
+      "validation": {
+        "first-name": {
+          "min": "First name must be at least 2 characters.",
+          "max": "First name must be less than 50 characters.",
+          "regex": "First name must contain only letters."
+        },
+        "last-name": {
+          "min": "Last name must be at least 2 characters.",
+          "max": "Last name must be less than 50 characters.",
+          "regex": "Last name must contain only letters."
+        },
+        "email": {
+          "email": "Invalid email address.",
+          "min": "Email must be at least 5 characters.",
+          "max": "Email must be less than 100 characters."
+        },
+        "message": {
+          "min": "Message must be at least 10 characters.",
+          "max": "Message must be less than 500 characters.",
+          "refine": "Message must not contain URLs."
+        }
+      }
+    }
+  },
+  "pagination": {
+    "next": "Next",
+    "previous": "Previous"
+  },
+  "footer": {
+    "copyrights": "All rights reserved."
+  },
+  "mode-toggle": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "label": "Theme"
+  },
+  "not-found": {
+    "title": "404",
+    "description": "Congratulations! You found a page that doesn't exist. 🎉",
+    "button": "Go back home"
+  }
+}

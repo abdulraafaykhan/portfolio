@@ -1,36 +1,47 @@
-import Link from 'next/link';
-
-import { AVATAR } from '@/data';
-import { NAV_ITEMS, SITE } from '@/constants';
+import { Link } from 'next-view-transitions'
+import { useTranslations } from 'next-intl'
+import { data, getNavItems } from '@/constants'
 
 export function Footer() {
+  const { avatar } = data
+  const year = new Date().getFullYear()
+  const t = useTranslations()
+  const navItems = getNavItems(t)
+
   return (
-    <footer className="border-t">
-      <div className="container flex flex-col items-center justify-between gap-4 py-8 sm:flex-row">
-        <p className="text-sm text-muted-foreground">
-          &copy; {new Date().getFullYear()} &bull;{' '}
+    <footer className='footer flex justify-center items-center w-full mx-auto md:max-w-3xl'>
+      <div className='w-full mx-auto md:flex md:items-center md:justify-between text-sm font-medium text-neutral-700 dark:text-neutral-300'>
+        <p>
+          © {year}
+          <span className='ms-2 me-2'>•</span>
           <a
-            href={`mailto:${SITE.email}`}
-            className="font-medium underline-offset-4 hover:underline"
+            href='https://github.com/abdulraafaykhan'
+            target='_blank'
+            rel='noopener noreferrer'
+            className='hover:underline hover:underline-offset-4'
           >
-            {AVATAR.name}
-          </a>{' '}
-          &mdash; All rights reserved.
+            {avatar.name}
+          </a>
+          <span className='ms-2 me-2'>—</span>
+          {t('footer.copyrights')}
         </p>
-        <nav className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
-          {NAV_ITEMS.map((item, index) => (
-            <span key={item.path} className="flex items-center gap-3">
-              {index > 0 && <span aria-hidden="true">|</span>}
+
+        <div className='flex flex-wrap items-center pt-2 md:pt-0'>
+          {navItems.map((link, index) => (
+            <div key={link.label}>
               <Link
-                href={item.path}
-                className="underline-offset-4 hover:text-foreground hover:underline"
+                key={link.label}
+                aria-label={link.label}
+                href={link.url}
+                className='hover:underline hover:underline-offset-4'
               >
-                {item.title}
+                {link.title}
               </Link>
-            </span>
+              {index < navItems.length - 1 && <span className='mx-2'>|</span>}
+            </div>
           ))}
-        </nav>
+        </div>
       </div>
     </footer>
-  );
+  )
 }

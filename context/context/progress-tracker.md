@@ -63,4 +63,11 @@ enhancements.
   Brand Guardian). Spinnaker Analytics website verified.
 - Nav order per owner: About | Education | Projects | Career | Contact.
 - Monogram is ARK (three letters).
+- Owner later requested pixel-level design parity with the reference
+  portfolio. The codebase now mirrors the reference implementation
+  (licensed under the repository LICENSE file) with local content in
+  src/messages/en.json, English-only locale, an added Education page in
+  the timeline style, and letter-mark tag icons for the AI/ML stack.
+- Certifications from the résumé are currently not displayed (the
+  reference design has no such section); flagged as a next-up option.
 - Browser verification done through the in-app browser on localhost:3000.

@@ -1,20 +1,23 @@
-'use client';
+import { useState } from 'react'
+import { useSearchParams } from 'next/navigation'
+import type { ProjectProps } from '@/types'
 
-import { useState } from 'react';
+export function usePagination({ projects }: { projects: ProjectProps[] }) {
+  const searchParams = useSearchParams()
+  const [page, setPage] = useState<number>(
+    Number(searchParams.get('page') ?? 1)
+  )
 
-export function usePagination(itemCount: number, perPage: number) {
-  const [page, setPage] = useState(1);
-  const pageCount = Math.max(1, Math.ceil(itemCount / perPage));
+  const limit = 10
+  const offset = (page - 1) * limit
+  const totalPages = Math.ceil(projects.length / limit)
 
-  const safePage = Math.min(page, pageCount);
-  const start = (safePage - 1) * perPage;
-  const end = start + perPage;
+  const updatePage = (newPage: number) => {
+    window.scrollTo({ top: 0 })
+    setPage(newPage)
+  }
 
-  return {
-    page: safePage,
-    pageCount,
-    slice: [start, end] as const,
-    next: () => setPage((current) => Math.min(current + 1, pageCount)),
-    previous: () => setPage((current) => Math.max(current - 1, 1)),
-  };
+  const currentProjects = projects.slice(offset, offset + limit)
+
+  return { currentProjects, page, totalPages, updatePage }
 }

@@ -1,31 +1,33 @@
-import { z } from 'zod';
+import { z } from 'zod'
+import { TranslateProps } from '@/types'
 
-export const contactSchema = z.object({
-  'first-name': z
-    .string()
-    .min(2, 'First name must be at least 2 characters.')
-    .max(32, 'First name must be at most 32 characters.')
-    .regex(/^[a-zA-Z\s]+$/, 'First name can only contain letters.'),
-  'last-name': z
-    .string()
-    .min(2, 'Last name must be at least 2 characters.')
-    .max(32, 'Last name must be at most 32 characters.')
-    .regex(/^[a-zA-Z\s]+$/, 'Last name can only contain letters.'),
-  email: z
-    .string()
-    .min(5, 'Email is required.')
-    .max(64, 'Email must be at most 64 characters.')
-    .regex(
-      /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-      'Enter a valid email address.'
-    ),
-  message: z
-    .string()
-    .min(16, 'Message must be at least 16 characters.')
-    .max(500, 'Message must be at most 500 characters.')
-    .refine((value) => !/https?:\/\/|www\./i.test(value), {
-      message: 'Message must not contain URLs.',
-    }),
-});
+const nameRegex = /^[A-Za-zÀ-ÿ' -]{2,}$/
 
-export type ContactSchema = z.infer<typeof contactSchema>;
+export const getFormSchema = (t: TranslateProps) =>
+  z.object({
+    firstName: z
+      .string()
+      .min(2, t('contact.form.validation.first-name.min'))
+      .max(50, t('contact.form.validation.first-name.max'))
+      .regex(nameRegex, t('contact.form.validation.first-name.regex')),
+    lastName: z
+      .string()
+      .min(2, t('contact.form.validation.last-name.min'))
+      .max(50, t('contact.form.validation.last-name.max'))
+      .regex(nameRegex, t('contact.form.validation.last-name.regex')),
+    email: z
+      .string()
+      .email(t('contact.form.validation.email.email'))
+      .min(5, t('contact.form.validation.email.min'))
+      .max(100, t('contact.form.validation.email.max')),
+    message: z
+      .string()
+      .min(10, t('contact.form.validation.message.min'))
+      .max(500, t('contact.form.validation.message.max'))
+      .refine((value) => !/http|www|href/.test(value), {
+        message: t('contact.form.validation.message.refine')
+      }),
+    honeypot: z.string().optional()
+  })
+
+export type FormValues = z.infer<ReturnType<typeof getFormSchema>>

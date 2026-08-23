@@ -1,32 +1,26 @@
-import { CERTIFICATIONS, EDUCATION } from '@/data';
-import { EducationItem } from './item';
+import { CareerItem } from '@/components/career/item'
+import { useTranslations } from 'next-intl'
+import { GraduationCapIcon } from 'lucide-react'
+import { type CareerProps } from '@/types'
 
-export function EducationList() {
+export function Education() {
+  const t = useTranslations('education')
+  const institutions: CareerProps[] = t.raw('institutions')
+
   return (
-    <div className="flex flex-col">
-      {EDUCATION.map((institution) => (
-        <EducationItem key={institution.institution} institution={institution} />
-      ))}
+    <>
+      <h2 className='dark:text-neutral-100 text-neutral-800 flex gap-x-4 items-center text-3xl font-bold text-balance'>
+        <GraduationCapIcon className='size-6 animate-pulse stroke-[1.5]' />
+        {t('title')}
+      </h2>
 
-      <section className="flex flex-col gap-3 py-8">
-        <h2 className="text-xl font-semibold tracking-tight">
-          Certifications
-        </h2>
-        <ul className="flex flex-col gap-1.5">
-          {CERTIFICATIONS.map((certification) => (
-            <li
-              key={certification.name}
-              className="flex gap-2 text-sm leading-6 text-muted-foreground"
-            >
-              <span aria-hidden="true">&#8227;</span>
-              {certification.name}
-              <span className="text-muted-foreground/70">
-                ({certification.issuer})
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </div>
-  );
+      <ol className='relative border-s dark:border-neutral-600 border-neutral-400 ml-[11.5px] flex flex-col gap-y-8'>
+        {institutions.map((item, index) => (
+          <li key={index} className='ms-[30px]'>
+            <CareerItem {...item} viewMoreLabel={t('viewMore')} />
+          </li>
+        ))}
+      </ol>
+    </>
+  )
 }

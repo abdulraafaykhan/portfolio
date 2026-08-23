@@ -1,49 +1,60 @@
-'use client';
+'use client'
 
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { usePagination } from '@/hook/use-pagination'
+import { Button } from '../ui/button'
+import { ProjectCard } from './card'
+import { ProjectPagination } from './pagination'
+import { useTranslations, useMessages } from 'next-intl'
+import { TerminalIcon } from 'lucide-react'
+import {
+  type ProjectProps,
+  type TranslationMessages,
+  type TranslationProject
+} from '@/types'
+import { iconMap } from '@/data'
 
-import { PROJECTS } from '@/data';
-import { usePagination } from '@/hook/use-pagination';
-import { Button } from '@/components/ui/button';
-import { ProjectCard } from './card';
+export function Projects() {
+  const t = useTranslations()
+  const messages = useMessages() as TranslationMessages
 
-const PER_PAGE = 10;
+  const rawProjectsItems = messages?.projects?.items || []
 
-export function ProjectsList() {
-  const { slice, previous, next, pageCount } = usePagination(
-    PROJECTS.length,
-    PER_PAGE
-  );
+  const projectsItems: ProjectProps[] = rawProjectsItems.map(
+    (project: TranslationProject) => ({
+      ...project,
+      tags:
+        project.tags?.map((tag) => ({
+          ...tag,
+          icon: iconMap[tag.icon]!
+        })) || []
+    })
+  )
 
-  const visible = PROJECTS.slice(...slice);
-
-  if (visible.length === 0) {
-    return <p className="text-muted-foreground">No projects found.</p>;
-  }
+  const { currentProjects, page, totalPages, updatePage } = usePagination({
+    projects: projectsItems
+  })
 
   return (
-    <div className="flex flex-col gap-8">
-      <div className="grid gap-5 sm:grid-cols-2">
-        {visible.map((project) => (
-          <ProjectCard key={project.title} project={project} />
-        ))}
-      </div>
+    <>
+      {currentProjects.length === 0 || page < 1 || page > totalPages ? (
+        <Button variant='secondary' size='sm' asChild>
+          <a href='/projects'>{t('projects.not-found')}</a>
+        </Button>
+      ) : (
+        <>
+          <h2 className='dark:text-neutral-100 text-neutral-800 flex gap-x-4 items-center text-3xl font-bold text-balance'>
+            <TerminalIcon className='size-6 animate-pulse stroke-[1.5]' />
+            {t('projects.title')}
+          </h2>
 
-      {pageCount > 1 && (
-        <nav
-          className="flex items-center justify-end gap-2"
-          aria-label="Pagination"
-        >
-          <Button variant="ghost" size="sm" onClick={previous}>
-            <ChevronLeft />
-            Previous
-          </Button>
-          <Button variant="ghost" size="sm" onClick={next}>
-            Next
-            <ChevronRight />
-          </Button>
-        </nav>
+          <ProjectCard projects={currentProjects} />
+          <ProjectPagination
+            page={page}
+            totalPages={totalPages}
+            updatePage={updatePage}
+          />
+        </>
       )}
-    </div>
-  );
+    </>
+  )
 }

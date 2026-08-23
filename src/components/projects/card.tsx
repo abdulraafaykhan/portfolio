@@ -1,76 +1,141 @@
-import { ArrowUpRight, Github } from 'lucide-react';
+import Image from 'next/image'
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle
+} from '../ui/card'
+import { Tooltip, TooltipTrigger, TooltipContent } from '../ui/tooltip'
+import { Badge } from '../ui/badge'
+import { Button } from '../ui/button'
+import { ArrowUpRightIcon, LinkIcon } from 'lucide-react'
+import { GitHubIcon } from '../icons/github'
+import { useTranslations } from 'next-intl'
+import type { ProjectProps } from '@/types'
 
-import type { Project } from '@/types';
-import { TagTile } from '@/components/icons/tags/tile';
-
-export function ProjectCard({ project }: { project: Project }) {
-  const primaryLink = project.preview ?? project.github;
-
+export function ProjectCard({ projects }: { projects: ProjectProps[] }) {
+  const t = useTranslations()
   return (
-    <article className="group overflow-hidden rounded-xl border bg-card">
-      <div className="flex aspect-[16/8] items-center justify-center overflow-hidden border-b bg-muted/40">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={project.image}
-          alt=""
-          loading="lazy"
-          className="h-full w-full object-cover"
-        />
-      </div>
-      <div className="flex flex-col gap-3 p-5">
-        {primaryLink ? (
-          <a
-            href={primaryLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-semibold tracking-tight underline-offset-4 hover:underline"
-          >
-            {project.title}
-          </a>
-        ) : (
-          <h2 className="font-semibold tracking-tight">{project.title}</h2>
-        )}
-        <p className="text-sm leading-6 text-muted-foreground">
-          {project.description}
-        </p>
-        <ul className="flex flex-wrap gap-1.5 pt-1">
-          {project.tags.map((tag) => (
-            <li
-              key={tag}
-              className="inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-xs text-muted-foreground"
-            >
-              <TagTile name={tag} />
-              {tag}
-            </li>
-          ))}
-        </ul>
-        {(project.github || project.preview) && (
-          <div className="flex items-center gap-4 pt-1 text-sm">
-            {project.github && (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-              >
-                <Github />
-                GitHub
-              </a>
-            )}
-            {project.preview && (
-              <a
-                href={project.preview}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-              >
-                Preview
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
-            )}
-          </div>
-        )}
-      </div>
-    </article>
-  );
+    <div className='flex flex-col gap-4'>
+      {projects.map(({ title, description, tags, image, video, link }) => (
+        <Card key={title} className='flex flex-col border shadow w-full'>
+          <CardHeader className='flex flex-col space-y-2 p-4'>
+            <CardTitle className='text-xl dark:text-neutral-100 text-neutral-900'>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  {link.preview ? (
+                    <a
+                      href={link.preview}
+                      target='_blank'
+                      rel='noreferrer'
+                      className='inline-flex items-center hover:underline group underline-offset-4 gap-2'
+                    >
+                      <h3>{title}</h3>
+                      <ArrowUpRightIcon className='size-4 text-neutral-500 dark:group-hover:text-neutral-100 group-hover:text-neutral-900' />
+                    </a>
+                  ) : (
+                    link.github && (
+                      <a
+                        href={link.github}
+                        target='_blank'
+                        rel='noreferrer'
+                        className='inline-flex items-center hover:underline group underline-offset-4 gap-2'
+                      >
+                        <h3>{title}</h3>
+                        <ArrowUpRightIcon className='size-4 text-neutral-500 dark:group-hover:text-neutral-100 group-hover:text-neutral-900' />
+                      </a>
+                    )
+                  )}
+                </TooltipTrigger>
+                <TooltipContent className='p-1' side='bottom'>
+                  {image ? (
+                    <Image
+                      className='rounded object-fill max-w-xs w-full mx-auto'
+                      width={1920}
+                      height={1280}
+                      src={image}
+                      alt={title}
+                      loading='lazy'
+                    />
+                  ) : (
+                    video && (
+                      <video
+                        className='rounded object-fill max-w-xs w-full mx-auto'
+                        width={1920}
+                        height={1280}
+                        muted
+                        autoPlay
+                        loop
+                      >
+                        <source src={video} type='video/webm' />
+                      </video>
+                    )
+                  )}
+                </TooltipContent>
+              </Tooltip>
+            </CardTitle>
+
+            <CardDescription className='font-mono dark:text-neutral-400 text-neutral-600'>
+              {description}
+            </CardDescription>
+          </CardHeader>
+
+          <CardContent className='flex flex-col space-y-6 p-4 pt-0'>
+            <div className='flex flex-wrap gap-2'>
+              {tags.map((tag) => (
+                <Badge
+                  className='p-1 gap-1 rounded-md shadow'
+                  variant='secondary'
+                  key={tag.name}
+                >
+                  <tag.icon className='size-4' />
+                  <p className='text-xs'>{tag.name}</p>
+                </Badge>
+              ))}
+            </div>
+
+            <div className='flex gap-x-2'>
+              {link.preview && (
+                <Button
+                  variant='default'
+                  size={null}
+                  className='p-2 shadow'
+                  asChild
+                >
+                  <a
+                    href={link.preview}
+                    target='_blank'
+                    rel='noreferrer'
+                    className='flex items-center gap-2'
+                  >
+                    <LinkIcon className='size-4' />
+                    <p>{t('projects.preview')}</p>
+                  </a>
+                </Button>
+              )}
+              {link.github && (
+                <Button
+                  variant='default'
+                  size={null}
+                  className='p-2 shadow'
+                  asChild
+                >
+                  <a
+                    href={link.github}
+                    target='_blank'
+                    rel='noreferrer'
+                    className='flex items-center gap-2'
+                  >
+                    <GitHubIcon className='size-4' />
+                    <p>{t('projects.github')}</p>
+                  </a>
+                </Button>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+  )
 }

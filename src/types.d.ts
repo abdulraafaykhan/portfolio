@@ -1,52 +1,79 @@
-import type { ComponentType } from 'react';
+export interface AvatarProps {
+  name: string
+  initials: string
+}
 
-export type IconComponent = ComponentType<{ className?: string }>;
+export interface LinksProps {
+  title: string
+  url: string
+  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>
+}
 
-export type LinkItem = {
-  title: string;
-  url: string;
-  icon: IconComponent;
-};
+export interface ContactEmailTemplateProps {
+  firstName: string
+  lastName: string
+  email: string
+  message: string
+}
 
-export type TagSpec = {
-  short: string;
-  color: string;
-  textDark?: boolean;
-};
+export interface JobsProps {
+  title: string
+  start: string
+  end: string
+  description: string[]
+}
 
-export type Project = {
-  title: string;
-  description: string;
-  tags: string[];
-  github?: string;
-  preview?: string;
-  image: string;
-};
+export interface CareerProps {
+  company: string
+  link?: string
+  badges: string[]
+  jobs: JobsProps[]
+}
 
-export type Job = {
-  title: string;
-  start: string;
-  end: string;
-  description: string[];
-};
+export type IconComponent = React.ComponentType<React.SVGProps<SVGSVGElement>>
 
-export type Company = {
-  company: string;
-  link: string;
-  badges: string[];
-  jobs: Job[];
-};
+export interface TagsProps {
+  name: string
+  icon: IconComponent
+}
 
-export type Program = Job;
+export interface ProjectLinkProps {
+  github?: string
+  preview?: string
+}
 
-export type Institution = {
-  institution: string;
-  link?: string;
-  badges: string[];
-  programs: Program[];
-};
+export interface ProjectProps {
+  title: string
+  tags: TagsProps[]
+  description: string
+  link: ProjectLinkProps
+  image?: string
+  video?: string
+}
 
-export type Certification = {
-  name: string;
-  issuer: string;
-};
+export interface TranslationTag {
+  name: string
+  icon: string
+}
+
+export interface TranslationProject {
+  title: string
+  tags: TranslationTag[]
+  description: string
+  link: ProjectLinkProps
+  image?: string
+  video?: string
+}
+
+export interface TranslationMessages {
+  projects: {
+    title: string
+    'not-found': string
+    preview: string
+    github: string
+    items: TranslationProject[]
+  }
+  [key: string]: unknown
+}
+
+export type TranslateProps = (key: string) => string
